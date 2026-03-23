@@ -1,0 +1,451 @@
+// site.js
+document.addEventListener("DOMContentLoaded", function() {
+    
+    // 1. GSAP Layout Setup
+    try {
+        gsap.registerPlugin(ScrollTrigger);
+
+        ScrollTrigger.create({
+            start: 'top -50',
+            end: 99999,
+            toggleClass: {className: 'scrolled', targets: '#navbar'}
+        });
+
+        // Default fade for everything EXCEPT premium services cards
+        const fadeElements = document.querySelectorAll('.fade-in-section:not(#services .service-card)');
+        fadeElements.forEach(el => {
+            gsap.fromTo(el, 
+                { y: 70, opacity: 0 },
+                { 
+                    y: 0, opacity: 1, duration: 1.5, ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: el,
+                        start: "top 85%"
+                    }
+                }
+            );
+        });
+
+        // Custom Cursor-Triggered Multi-Directional Entry for Premium Services
+        const premiumCards = document.querySelectorAll('#services .service-card');
+        const servicesGrid = document.querySelector('.services-grid');
+        if (premiumCards.length > 0 && servicesGrid) {
+            // Hide ALL cards instantly on load so they fly in progressively on cursor hover
+            premiumCards.forEach((card, index) => {
+                let mod = index % 3;
+                if (mod === 0) gsap.set(card, { x: -150, y: 50, opacity: 0 });      // Left columns
+                else if (mod === 1) gsap.set(card, { y: 150, opacity: 0 });           // Center columns
+                else if (mod === 2) gsap.set(card, { x: 150, y: 50, opacity: 0 });    // Right columns
+            });
+
+            let hasPlayedPremiumCards = false;
+
+            // Hover effect: cinematic infinite cascading entries for the 6 cards grid
+            servicesGrid.addEventListener('mouseenter', () => {
+                if (!hasPlayedPremiumCards) {
+                    hasPlayedPremiumCards = true;
+                    const tl = gsap.timeline();
+                    
+                    premiumCards.forEach((card, index) => {
+                        let mod = index % 3;
+                        let delay = index * 0.18; // smooth 0.18s cascade per card across all 6
+                        if (mod === 0) tl.to(card, { x: 0, y: 0, opacity: 1, duration: 1.4, ease: "power3.out" }, delay);
+                        else if (mod === 1) tl.to(card, { y: 0, opacity: 1, duration: 1.4, ease: "power3.out" }, delay);
+                        else if (mod === 2) tl.to(card, { x: 0, y: 0, opacity: 1, duration: 1.4, ease: "power3.out" }, delay);
+                    });
+                }
+            });
+        }
+
+        const heroTitle = document.querySelector('.hero-title');
+        if(heroTitle) {
+            gsap.fromTo(heroTitle, 
+                { y: 100, opacity: 0, clipPath: 'polygon(0 0, 100% 0, 100% 0, 0 0)' },
+                { y: 0, opacity: 1, clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)', duration: 1.8, ease: 'power4.out', delay: 0.1 }
+            );
+        }
+
+        const counters = document.querySelectorAll('.stat-number');
+        counters.forEach(counter => {
+            const target = +counter.getAttribute("data-target");
+            const obj = { val: 0 };
+            ScrollTrigger.create({
+                trigger: counter,
+                start: 'top 90%',
+                once: true,
+                onEnter: () => {
+                    gsap.to(obj, {
+                        val: target,
+                        duration: 2.5,
+                        ease: "power2.out",
+                        onUpdate: function() {
+                            counter.innerHTML = Math.round(obj.val) + (target > 50 ? "+" : "");
+                            if(target === 98) counter.innerHTML = Math.round(obj.val) + "%";
+                        }
+                    });
+                }
+            });
+        });
+
+        // Custom Multi-Directional Assembling Animation for 'Why Choose UKVK'
+        const whyUsGrid = document.querySelector('#why-us .features-grid');
+        const whyUsItems = document.querySelectorAll('#why-us .feature-item');
+        if (whyUsGrid && whyUsItems.length === 4) {
+            // Set initial scattered positions (Left, Right, Bottom, Top)
+            gsap.set(whyUsItems[0], { x: -200, opacity: 0 }); // 1. Left
+            gsap.set(whyUsItems[1], { x: 200, opacity: 0 });  // 2. Right
+            gsap.set(whyUsItems[2], { y: 200, opacity: 0 });  // 3. Bottom
+            gsap.set(whyUsItems[3], { y: -200, opacity: 0 }); // 4. Top
+            
+            ScrollTrigger.create({
+                trigger: whyUsGrid,
+                start: "top 80%",
+                once: true,
+                onEnter: () => {
+                    const duration = 1.5;
+                    const ease = "power3.out";
+                    gsap.to(whyUsItems[0], { x: 0, opacity: 1, duration: duration, ease: ease });
+                    gsap.to(whyUsItems[1], { x: 0, opacity: 1, duration: duration, ease: ease });
+                    gsap.to(whyUsItems[2], { y: 0, opacity: 1, duration: duration, ease: ease });
+                    gsap.to(whyUsItems[3], { y: 0, opacity: 1, duration: duration, ease: ease });
+                }
+            });
+        }
+
+        // Interative Global Tech Logos (Python, Java, PHP)
+        const floatShapes = document.querySelectorAll('.floating-shape');
+        
+        // 1. Move them dynamically 'idhar-udhar' when cursor hovers/moves
+        document.addEventListener('mousemove', (e) => {
+            const mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+            const mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+            
+            floatShapes.forEach((shape, i) => {
+                const depth = (i + 1) * 45;
+                gsap.to(shape, {
+                    x: mouseX * depth,
+                    y: mouseY * depth,
+                    duration: 1,
+                    ease: "power2.out"
+                });
+            });
+        });
+
+        // 2. Scatter them dynamically when clicked anywhere on the website
+        document.addEventListener('click', () => {
+            floatShapes.forEach((shape) => {
+                const ranX = (Math.random() - 0.5) * 200;
+                const ranY = (Math.random() - 0.5) * 200;
+                gsap.to(shape, {
+                    x: `+=${ranX}`,
+                    y: `+=${ranY}`,
+                    rotation: `+=${Math.random() * 180 - 90}`,
+                    duration: 0.8,
+                    ease: "back.out(1.7)"
+                });
+            });
+        });
+    } catch(err) {
+        console.error("GSAP Error: ", err);
+    }
+
+    // 2. Custom Hologram Text Cloud (Replaces generic squares with Backend Languages)
+    try {
+        const canvasContainer = document.getElementById('canvas-container');
+        if (canvasContainer && typeof THREE !== 'undefined') {
+            
+            // Container uses natural absolute positioning relative to HTML section boundaries, exactly as prior config.
+
+            const scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2(0x0A0F2C, 0.015);
+
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
+            
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); 
+            canvasContainer.appendChild(renderer.domElement);
+
+            // Function to generate High-Res Text Graphics in Memory
+            function createTextTexture(text, colorHex) {
+                const canvas = document.createElement('canvas');
+                canvas.width = 512; 
+                canvas.height = 256;
+                const ctx = canvas.getContext('2d');
+                
+                ctx.fillStyle = 'transparent';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                ctx.font = 'bold 85px Inter, Helvetica, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                
+                // Add soft neon glow mapping
+                ctx.shadowColor = colorHex;
+                ctx.shadowBlur = 20;
+                
+                ctx.fillStyle = colorHex;
+                ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+                
+                return new THREE.CanvasTexture(canvas);
+            }
+
+            const techStack = [
+                { text: 'Python', color: '#ffeb3b' }, // Yellow
+                { text: 'JS', color: '#f7df1e' }, // Bright Yellow
+                { text: 'Java', color: '#f89820' }, // Orange
+                { text: 'PHP', color: '#777bb4' }, // Purple
+                { text: 'C#', color: '#239120' }, // Green
+                { text: 'Go', color: '#00add8' },  // Cyan Blue
+                { text: 'Ruby', color: '#cc342d' }, // Red
+                { text: 'SQL', color: '#f29111' }, // Deep Orange
+                { text: '.NET', color: '#512bd4' }, // Purple
+                { text: 'C++', color: '#00599c' }, // Blue
+                { text: 'Node', color: '#026e00' }, // Green
+                { text: 'Dev', color: '#00F5FF' }, // Glowing Cyan
+                { text: 'API', color: '#f06529' }, // Orange
+                { text: 'CSS', color: '#2965f1' }, // Blue
+                { text: 'Docker', color: '#2496ed' } // Light Blue
+            ];
+
+            const systems = [];
+            
+            // Loop through all 13 core languages and make highly legible single holographic objects
+            techStack.forEach(tech => {
+                const tex = createTextTexture(tech.text, tech.color);
+                const mat = new THREE.PointsMaterial({
+                    size: 15,             // Perfectly balanced size
+                    map: tex,
+                    transparent: true,
+                    opacity: 0.95,
+                    depthWrite: false,   
+                    blending: THREE.AdditiveBlending,
+                    sizeAttenuation: true
+                });
+
+                const pCount = 2; // Renders precisely 26 instances across the canvas to fulfill the 20-25 density request
+                const geo = new THREE.BufferGeometry();
+                const pos = new Float32Array(pCount * 3);
+                const vels = [];
+
+                for (let i = 0; i < pCount; i++) {
+                    const radius = 20 + Math.random() * 50;
+                    const theta = Math.random() * Math.PI * 2;
+                    const phi = Math.acos(Math.random() * 2 - 1);
+
+                    const px = radius * Math.sin(phi) * Math.cos(theta);
+                    const py = radius * Math.sin(phi) * Math.sin(theta);
+                    const pz = radius * Math.cos(phi);
+
+                    pos[i*3] = px; pos[i*3+1] = py; pos[i*3+2] = pz;
+
+                    vels.push({
+                        speed: 0.01 + Math.random() * 0.03,
+                        angle1: Math.random() * Math.PI * 2,
+                        angle2: Math.random() * Math.PI * 2,
+                        originX: px, originY: py, originZ: pz,
+                        currentX: px, currentY: py, currentZ: pz
+                    });
+                }
+                geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+                const pts = new THREE.Points(geo, mat);
+                scene.add(pts);
+                systems.push({ points: pts, velocities: vels, count: pCount });
+            });
+
+            // Base Electric Cyan Data Stream (Keeps the scene full)
+            const dotGeo = new THREE.BufferGeometry();
+            const dotPos = new Float32Array(2000 * 3);
+            const dotVels = [];
+            for (let i=0; i<2000; i++) {
+                const radius = 25 + Math.random() * 45;
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.acos(Math.random() * 2 - 1);
+                
+                const px = radius * Math.sin(phi) * Math.cos(theta);
+                const py = radius * Math.sin(phi) * Math.sin(theta);
+                const pz = radius * Math.cos(phi);
+                
+                dotPos[i*3] = px; dotPos[i*3+1] = py; dotPos[i*3+2] = pz;
+                dotVels.push({
+                    speed: 0.02 + Math.random() * 0.04,
+                    angle1: Math.random() * Math.PI * 2, angle2: Math.random() * Math.PI * 2,
+                    originX: px, originY: py, originZ: pz,
+                    currentX: px, currentY: py, currentZ: pz
+                });
+            }
+            dotGeo.setAttribute('position', new THREE.BufferAttribute(dotPos, 3));
+            const dotMat = new THREE.PointsMaterial({
+                color: 0x00F5FF, size: 0.25, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending
+            });
+            const baseDots = new THREE.Points(dotGeo, dotMat);
+            scene.add(baseDots);
+            systems.push({ points: baseDots, velocities: dotVels, count: 2000 });
+
+            // Interaction Metrics
+            let mouseX = 0; let targetX = 0;
+            let mouseY = 0; let targetY = 0;
+            let halfX = window.innerWidth / 2; let halfY = window.innerHeight / 2;
+
+            document.addEventListener('mousemove', (e) => {
+                mouseX = (e.clientX - halfX);
+                mouseY = (e.clientY - halfY);
+            });
+
+            window.addEventListener('resize', () => {
+                halfX = window.innerWidth / 2; halfY = window.innerHeight / 2;
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+
+            camera.position.z = 50;
+            const clock = new THREE.Clock();
+
+            // Master Animation Hook
+            function animate() {
+                requestAnimationFrame(animate);
+                const time = clock.getElapsedTime();
+
+                targetX = mouseX * 0.005;
+                targetY = mouseY * 0.005;
+
+                systems.forEach((sys, sIndex) => {
+                    // Staggered orbital rotation speeds
+                    sys.points.rotation.y += 0.0004 * (sIndex % 2 === 0 ? 1 : -0.6);
+                    sys.points.rotation.x += 0.0002;
+
+                    const posArr = sys.points.geometry.attributes.position.array;
+                    for (let i = 0; i < sys.count; i++) {
+                        let v = sys.velocities[i];
+                        let idx = i * 3;
+                        let currX = v.currentX; let currY = v.currentY; let currZ = v.currentZ;
+
+                        v.angle1 += v.speed * 0.5; v.angle2 += v.speed * 0.3;
+
+                        // Forceful Mouse Evade logic
+                        const mX = targetX * 70; const mY = -targetY * 70; 
+                        const distToMouse = Math.sqrt((currX - mX)**2 + (currY - mY)**2);
+                        
+                        if (distToMouse < 20) {
+                            currX += (currX - mX) * 0.05; currY += (currY - mY) * 0.05;
+                        } else {
+                            // Gentle gravity restoring layout
+                            currX += (v.originX - currX) * 0.015;
+                            currY += (v.originY - currY) * 0.015;
+                            currZ += (v.originZ - currZ) * 0.015;
+                        }
+
+                        v.currentX = currX; v.currentY = currY; v.currentZ = currZ;
+
+                        // Shimmer visual offsets
+                        const dx = Math.sin(v.angle1)*0.2 + Math.cos(time + i)*0.1;
+                        const dy = Math.cos(v.angle2)*0.2 + Math.sin(time + i)*0.1;
+                        const dz = Math.sin(v.angle1)*0.1;
+
+                        posArr[idx] = currX + dx;
+                        posArr[idx+1] = currY + dy;
+                        posArr[idx+2] = currZ + dz;
+                    }
+                    sys.points.geometry.attributes.position.needsUpdate = true;
+                });
+
+                // Camera parallax shift (Interactive Viewport)
+                camera.position.x += (mouseX * 0.02 - camera.position.x) * 0.05;
+                camera.position.y += (-mouseY * 0.02 - camera.position.y) * 0.05;
+                camera.lookAt(scene.position);
+
+                renderer.render(scene, camera);
+            }
+            animate();
+        }
+    } catch(err) {
+        console.error("Three.js Hologram Array Error: ", err);
+    }
+
+    // 3. Active Theory Ambient Liquid Glow (Exclusively for Lower Sections)
+    try {
+        const fluidCanvas = document.createElement('canvas');
+        fluidCanvas.id = 'fluid-canvas';
+        fluidCanvas.style.position = 'fixed';
+        fluidCanvas.style.top = '0';
+        fluidCanvas.style.left = '0';
+        fluidCanvas.style.width = '100vw';
+        fluidCanvas.style.height = '100vh';
+        fluidCanvas.style.zIndex = '-2'; // Placed perfectly behind everything, deeper than normal containers
+        fluidCanvas.style.pointerEvents = 'none';
+        fluidCanvas.style.opacity = '0'; // Hidden during Header view
+        fluidCanvas.style.transition = 'opacity 0.8s ease-in-out';
+        document.body.prepend(fluidCanvas);
+
+        const fCtx = fluidCanvas.getContext('2d');
+        let fw = fluidCanvas.width = window.innerWidth;
+        let fh = fluidCanvas.height = window.innerHeight;
+
+        let fMouseX = fw / 2;
+        let fMouseY = fh / 2;
+        let targetFMouseX = fw / 2;
+        let targetFMouseY = fh / 2;
+
+        window.addEventListener('mousemove', (e) => {
+            targetFMouseX = e.clientX;
+            targetFMouseY = e.clientY;
+        });
+
+        // Engine strictly tied to scroll depth (Header bypass)
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > window.innerHeight * 0.75) {
+                fluidCanvas.style.opacity = '1';
+            } else {
+                fluidCanvas.style.opacity = '0';
+            }
+        });
+
+        let fTime = 0;
+        function drawFluid() {
+            requestAnimationFrame(drawFluid);
+            fTime += 0.015;
+
+            fMouseX += (targetFMouseX - fMouseX) * 0.05;
+            fMouseY += (targetFMouseY - fMouseY) * 0.05;
+
+            // Liquid trailing fade
+            fCtx.fillStyle = 'rgba(10, 15, 44, 0.18)';
+            fCtx.fillRect(0, 0, fw, fh);
+
+            // Primary Aurora Cursor Blob
+            const grad1 = fCtx.createRadialGradient(fMouseX, fMouseY, 0, fMouseX, fMouseY, 500);
+            grad1.addColorStop(0, `rgba(0, 245, 255, ${0.15 + Math.sin(fTime)*0.05})`);
+            grad1.addColorStop(0.4, `rgba(81, 43, 212, ${0.1 + Math.cos(fTime*0.8)*0.05})`);
+            grad1.addColorStop(1, 'rgba(10, 15, 44, 0)');
+
+            // Secondary Orbital Magnet Blob
+            const bx = fMouseX + Math.sin(fTime * 2.5) * 200;
+            const by = fMouseY + Math.cos(fTime * 1.8) * 200;
+            const grad2 = fCtx.createRadialGradient(bx, by, 0, bx, by, 350);
+            grad2.addColorStop(0, 'rgba(0, 245, 255, 0.12)');
+            grad2.addColorStop(1, 'rgba(10, 15, 44, 0)');
+
+            // Render Phase
+            fCtx.globalCompositeOperation = 'screen';
+            fCtx.beginPath();
+            fCtx.fillStyle = grad1;
+            fCtx.arc(fMouseX, fMouseY, 500, 0, Math.PI * 2);
+            fCtx.fill();
+            
+            fCtx.beginPath();
+            fCtx.fillStyle = grad2;
+            fCtx.arc(bx, by, 350, 0, Math.PI * 2);
+            fCtx.fill();
+            fCtx.globalCompositeOperation = 'source-over';
+        }
+        drawFluid();
+
+        window.addEventListener('resize', () => {
+            fw = fluidCanvas.width = window.innerWidth;
+            fh = fluidCanvas.height = window.innerHeight;
+        });
+    } catch(err) {
+        console.error("Fluid BG Error: ", err);
+    }
+});
