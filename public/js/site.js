@@ -1,5 +1,12 @@
 // site.js
-document.addEventListener("DOMContentLoaded", function() {
+function initSiteAnimations() {
+    if (typeof gsap === 'undefined' || typeof THREE === 'undefined' || typeof ScrollTrigger === 'undefined') {
+        setTimeout(initSiteAnimations, 100);
+        return;
+    }
+    if (window.siteAnimationsInitialized) return;
+    window.siteAnimationsInitialized = true;
+
     
     // 0. Mobile Navbar Toggle
     const hamburger = document.getElementById('mobile-menu-btn');
@@ -551,4 +558,5 @@ document.addEventListener("DOMContentLoaded", function() {
     } catch(err) {
         console.error("Network BG Error: ", err);
     }
-});
+}
+initSiteAnimations();
