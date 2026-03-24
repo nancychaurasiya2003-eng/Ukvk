@@ -128,6 +128,21 @@ export default function Home() {
             color: #2563EB !important; /* Premium Royal Blue */
         }
 
+        /* Responsive Heading Utility */
+        .section-title-responsive {
+            font-size: 3rem;
+        }
+        @media (max-width: 768px) {
+            .section-title-responsive {
+                font-size: 2.2rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .section-title-responsive {
+                font-size: 1.8rem;
+            }
+        }
+
         /* LOOPHOLE FIX: Highlight invalid fields actively being typed in */
         .contact-form-glass input:invalid:focus,
         .contact-form-glass input:invalid:not(:placeholder-shown),
@@ -139,7 +154,7 @@ export default function Home() {
       `}} />
 
       {/* Hero Section */}
-      <section id="home" className="hero-section">
+      <section id="home" className="hero-section" style={{ minHeight: '100vh', height: 'auto', display: 'flex', alignItems: 'center', padding: '100px 0 60px' }}>
           {/* 3D WebGL Background Container isolated to Header/Hero Section ONLY */}
           <div id="canvas-container" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', zIndex: 0, pointerEvents: 'none' }}></div>
           
@@ -172,7 +187,7 @@ export default function Home() {
       {/* Services Section */}
       <section id="services" className="section-padding">
           <div className="container">
-              <h2 className="display-font cyan-glow" style={{ textAlign: 'center', marginBottom: '20px', fontSize: '3rem' }}>Premium <span className="cyan-text">Services</span></h2>
+              <h2 className="display-font cyan-glow section-title-responsive" style={{ textAlign: 'center', marginBottom: '20px' }}>Premium <span className="cyan-text">Services</span></h2>
               <p style={{ textAlign: 'center', color: 'var(--text-muted)', maxWidth: '600px', margin: '0 auto', fontSize: '1.1rem' }}>We engineer scalable, high-performance digital solutions tailored for exponential growth.</p>
               
               <div className="services-grid">

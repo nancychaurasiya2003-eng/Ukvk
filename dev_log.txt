@@ -1,0 +1,18 @@
+
+> ukvk-next@0.1.0 dev
+> next dev
+
+⚠ Port 3000 is in use by process 18568, using available port 3001 instead.
+▲ Next.js 16.2.1 (Turbopack)
+- Local:         http://localhost:3001
+- Network:       http://10.113.145.198:3001
+✓ Ready in 458ms
+⨯ Another next dev server is already running.
+
+- Local:        http://localhost:3000
+- PID:          18568
+- Dir:          C:\Users\91988\Downloads\UKVK\UKVK\ukvk-next
+- Log:          .next\dev\logs\next-development.log
+
+Run taskkill /PID 18568 /F to stop it.
+[?25h
