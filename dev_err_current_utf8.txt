@@ -1,0 +1,19 @@
+﻿node.exe : ΓÜá Port 3000 is in use by process 5464, using available 
+port 3001 instead.
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" 
+"C:\Users\91988\AppData\Roaming\ ...
++ 
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ΓÜá Port 3000 i...t 3001 
+    instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Γ¿» Another next dev server is already running.
+
+- Local:        http://localhost:3000
+- PID:          5464
+- Dir:          C:\Users\91988\Downloads\UKVK\UKVK\ukvk-next
+- Log:          .next\dev\logs\next-development.log
+
+Run taskkill /PID 5464 /F to stop it.

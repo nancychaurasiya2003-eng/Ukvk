@@ -1,0 +1,101 @@
+﻿--- cf_log_new.txt ---
+∩╗┐.\cloudflared.exe : 2026-03-27T05:09:52Z INF Thank you for trying 
+Cloudflare Tunnel. Doing so, without a Cloudflare account, is a quick 
+way to experiment and try it out. However, be aware that these 
+account-less Tunnels have no uptime guarantee, are subject to the 
+Cloudflare Online Services Terms of Use 
+(https://www.cloudflare.com/website-terms/), and Cloudflare reserves 
+the right to investigate your use of Tunnels for violations of such 
+terms. If you intend to use Tunnels in production you should use a 
+pre-created named tunnel by following: https://developers.cloudflare.c
+om/cloudflare-one/connections/connect-apps
+At line:1 char:1
++ .\cloudflared.exe tunnel --url http://localhost:3000 > 
+cf_log_new.txt ...
++ 
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (2026-03-27T05:0...ns/con 
+   nect-apps:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+2026-03-27T05:09:52Z INF Requesting new quick Tunnel on 
+trycloudflare.com...
+2026-03-27T05:09:58Z INF +--------------------------------------------
+------------------------------------------------+
+2026-03-27T05:09:58Z INF |  Your quick Tunnel has been created! Visit 
+it at (it may take some time to be reachable):  |
+2026-03-27T05:09:58Z INF |  
+https://wiring-markets-wide-lynn.trycloudflare.com                    
+                    |
+2026-03-27T05:09:58Z INF +--------------------------------------------
+------------------------------------------------+
+2026-03-27T05:09:58Z INF Cannot determine default configuration path. 
+No file [config.yml config.yaml] in [~/.cloudflared 
+~/.cloudflare-warp ~/cloudflare-warp]
+2026-03-27T05:09:58Z INF Version 2026.3.0 (Checksum 
+59b12880b24af581cf5b1013db601c7d843b9b097e9c78aa5957c7f39f741885)
+2026-03-27T05:09:58Z INF GOOS: windows, GOVersion: go1.24.13, GoArch: 
+amd64
+2026-03-27T05:09:58Z INF Settings: map[ha-connections:1 protocol:quic 
+url:http://localhost:3000]
+2026-03-27T05:09:58Z INF cloudflared will not automatically update on 
+Windows systems.
+2026-03-27T05:09:58Z INF Generated Connector ID: 
+89985579-ab40-4c8b-b6a2-4a221274c4a3
+2026-03-27T05:09:58Z INF Initial protocol quic
+2026-03-27T05:09:58Z INF ICMP proxy will use 10.25.18.198 as source 
+for IPv4
+2026-03-27T05:09:58Z INF ICMP proxy will use 
+2409:40e3:5c:7ba9:d30b:ef7a:2761:bf2a in zone Wi-Fi as source for IPv6
+2026-03-27T05:09:58Z INF cloudflared does not support loading the 
+system root certificate pool on Windows. Please use --origin-ca-pool 
+<PATH> to specify the path to the certificate pool
+2026-03-27T05:09:58Z INF ICMP proxy will use 10.25.18.198 as source 
+for IPv4
+2026-03-27T05:09:58Z INF Tunnel connection curve preferences: 
+[X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.27
+2026-03-27T05:09:58Z INF ICMP proxy will use 
+2409:40e3:5c:7ba9:d30b:ef7a:2761:bf2a in zone Wi-Fi as source for IPv6
+2026-03-27T05:09:58Z INF Starting metrics server on 
+127.0.0.1:20241/metrics
+2026-03-27T05:09:59Z INF Registered tunnel connection connIndex=0 
+connection=058c0099-b637-4582-861e-e7f86b9309b2 event=0 
+ip=198.41.192.27 location=del02 protocol=quic
+2026-03-27T05:10:09Z INF Initiating graceful shutdown due to signal 
+interrupt ...
+
+--- cf_log.txt ---
+2026-03-24T13:34:19Z INF Thank you for trying Cloudflare Tunnel. Doing so, without a Cloudflare account, is a quick way to experiment and try it out. However, be aware that these account-less Tunnels have no uptime guarantee, are subject to the Cloudflare Online Services Terms of Use (https://www.cloudflare.com/website-terms/), and Cloudflare reserves the right to investigate your use of Tunnels for violations of such terms. If you intend to use Tunnels in production you should use a pre-created named tunnel by following: https://developers.cloudflare.com/cloudflare-one/connections/connect-apps
+2026-03-24T13:34:19Z INF Requesting new quick Tunnel on trycloudflare.com...
+2026-03-24T13:34:28Z INF +--------------------------------------------------------------------------------------------+
+2026-03-24T13:34:28Z INF |  Your quick Tunnel has been created! Visit it at (it may take some time to be reachable):  |
+2026-03-24T13:34:28Z INF |  https://cooperation-proceedings-region-change.trycloudflare.com                           |
+2026-03-24T13:34:28Z INF +--------------------------------------------------------------------------------------------+
+2026-03-24T13:34:28Z INF Cannot determine default configuration path. No file [config.yml config.yaml] in [~/.cloudflared ~/.cloudflare-warp ~/cloudflare-warp]
+2026-03-24T13:34:28Z INF Version 2026.3.0 (Checksum 59b12880b24af581cf5b1013db601c7d843b9b097e9c78aa5957c7f39f741885)
+2026-03-24T13:34:28Z INF GOOS: windows, GOVersion: go1.24.13, GoArch: amd64
+2026-03-24T13:34:28Z INF Settings: map[ha-connections:1 protocol:quic url:http://localhost:3000]
+2026-03-24T13:34:28Z INF cloudflared will not automatically update on Windows systems.
+2026-03-24T13:34:28Z INF Generated Connector ID: 60902503-13f8-49e1-9d7a-4131b75abbfb
+2026-03-24T13:34:28Z INF Initial protocol quic
+2026-03-24T13:34:28Z INF ICMP proxy will use 10.113.145.198 as source for IPv4
+2026-03-24T13:34:28Z INF ICMP proxy will use 2409:40e3:2f:b300:fc88:e6b:eb69:fbbc in zone Wi-Fi as source for IPv6
+2026-03-24T13:34:28Z INF cloudflared does not support loading the system root certificate pool on Windows. Please use --origin-ca-pool <PATH> to specify the path to the certificate pool
+2026-03-24T13:34:28Z INF ICMP proxy will use 10.113.145.198 as source for IPv4
+2026-03-24T13:34:28Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.13
+2026-03-24T13:34:28Z INF ICMP proxy will use 2409:40e3:2f:b300:fc88:e6b:eb69:fbbc in zone Wi-Fi as source for IPv6
+2026-03-24T13:34:28Z INF Starting metrics server on 127.0.0.1:20241/metrics
+2026-03-24T13:34:29Z INF Registered tunnel connection connIndex=0 connection=efdb0627-1531-4e79-87e6-8ab5c11b3f0e event=0 ip=198.41.200.13 location=del05 protocol=quic
+2026-03-24T13:34:37Z INF Initiating graceful shutdown due to signal interrupt ...
+Terminate batch job (Y/N)? 2026-03-24T13:34:37Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.200.13
+2026-03-24T13:34:37Z ERR failed to serve tunnel connection error="accept stream listener encountered a failure while serving" connIndex=0 event=0 ip=198.41.200.13
+2026-03-24T13:34:37Z ERR Serve tunnel error error="accept stream listener encountered a failure while serving" connIndex=0 event=0 ip=198.41.200.13
+2026-03-24T13:34:37Z INF Retrying connection in up to 1s connIndex=0 event=0 ip=198.41.200.13
+2026-03-24T13:34:37Z ERR Connection terminated connIndex=0
+2026-03-24T13:34:37Z ERR no more connections active and exiting
+2026-03-24T13:34:37Z INF Tunnel server stopped
+2026-03-24T13:34:37Z INF Metrics server stopped
+Terminate batch job (Y/N)? 
+--- tunnel_link.txt ---
+∩╗┐your url is: https://gentle-parents-build.loca.lt
+

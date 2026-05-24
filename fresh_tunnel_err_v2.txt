@@ -1,0 +1,44 @@
+2026-03-26T09:28:42Z INF Thank you for trying Cloudflare Tunnel. Doing so, without a Cloudflare account, is a quick way to experiment and try it out. However, be aware that these account-less Tunnels have no uptime guarantee, are subject to the Cloudflare Online Services Terms of Use (https://www.cloudflare.com/website-terms/), and Cloudflare reserves the right to investigate your use of Tunnels for violations of such terms. If you intend to use Tunnels in production you should use a pre-created named tunnel by following: https://developers.cloudflare.com/cloudflare-one/connections/connect-apps
+2026-03-26T09:28:42Z INF Requesting new quick Tunnel on trycloudflare.com...
+2026-03-26T09:28:47Z INF +--------------------------------------------------------------------------------------------+
+2026-03-26T09:28:47Z INF |  Your quick Tunnel has been created! Visit it at (it may take some time to be reachable):  |
+2026-03-26T09:28:47Z INF |  https://minute-reduced-chips-wife.trycloudflare.com                                       |
+2026-03-26T09:28:47Z INF +--------------------------------------------------------------------------------------------+
+2026-03-26T09:28:47Z INF Cannot determine default configuration path. No file [config.yml config.yaml] in [~/.cloudflared ~/.cloudflare-warp ~/cloudflare-warp]
+2026-03-26T09:28:47Z INF Version 2026.3.0 (Checksum 59b12880b24af581cf5b1013db601c7d843b9b097e9c78aa5957c7f39f741885)
+2026-03-26T09:28:47Z INF GOOS: windows, GOVersion: go1.24.13, GoArch: amd64
+2026-03-26T09:28:47Z INF Settings: map[ha-connections:1 protocol:quic url:http://localhost:3000]
+2026-03-26T09:28:47Z INF cloudflared will not automatically update on Windows systems.
+2026-03-26T09:28:47Z INF Generated Connector ID: d1f9e28d-f0a5-4e4f-86e8-4bbcc60ec59f
+2026-03-26T09:28:47Z INF Initial protocol quic
+2026-03-26T09:28:47Z INF ICMP proxy will use 192.168.1.43 as source for IPv4
+2026-03-26T09:28:47Z INF ICMP proxy will use 2406:b400:66:f5c:e8f3:ea26:b91b:1281 in zone Wi-Fi as source for IPv6
+2026-03-26T09:28:47Z INF cloudflared does not support loading the system root certificate pool on Windows. Please use --origin-ca-pool <PATH> to specify the path to the certificate pool
+2026-03-26T09:28:47Z INF ICMP proxy will use 192.168.1.43 as source for IPv4
+2026-03-26T09:28:47Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.27
+2026-03-26T09:28:47Z INF ICMP proxy will use 2406:b400:66:f5c:e8f3:ea26:b91b:1281 in zone Wi-Fi as source for IPv6
+2026-03-26T09:28:47Z INF Starting metrics server on 127.0.0.1:20242/metrics
+2026-03-26T09:28:48Z INF Registered tunnel connection connIndex=0 connection=035b7bd6-1db0-47d5-ac5d-d974a9782ff0 event=0 ip=198.41.192.27 location=bom03 protocol=quic
+2026-03-26T09:40:20Z ERR failed to run the datagram handler error="timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.27
+2026-03-26T09:40:20Z ERR failed to accept incoming stream requests error="failed to accept QUIC stream: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.27
+2026-03-26T09:40:20Z ERR failed to serve tunnel connection error="datagram manager encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.27
+2026-03-26T09:40:20Z ERR Serve tunnel error error="datagram manager encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.27
+2026-03-26T09:40:20Z INF Retrying connection in up to 1s connIndex=0 event=0 ip=198.41.192.27
+2026-03-26T09:40:20Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.27
+2026-03-26T09:40:21Z INF Registered tunnel connection connIndex=0 connection=bd9aa305-ece0-4d6f-9f7a-54faf776aab1 event=0 ip=198.41.192.27 location=bom03 protocol=quic
+2026-03-26T09:46:08Z ERR failed to run the datagram handler error="timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.27
+2026-03-26T09:46:08Z ERR failed to accept incoming stream requests error="failed to accept QUIC stream: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.27
+2026-03-26T09:46:08Z ERR failed to serve tunnel connection error="datagram manager encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.27
+2026-03-26T09:46:08Z ERR Serve tunnel error error="datagram manager encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.27
+2026-03-26T09:46:08Z INF Retrying connection in up to 1s connIndex=0 event=0 ip=198.41.192.27
+2026-03-26T09:46:10Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.27
+2026-03-26T09:46:10Z INF Registered tunnel connection connIndex=0 connection=e5150bec-bac2-4317-9d8d-8807c6894f1b event=0 ip=198.41.192.27 location=bom03 protocol=quic
+2026-03-26T10:54:24Z INF Initiating graceful shutdown due to signal terminated ...
+2026-03-26T10:54:24Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.27
+2026-03-26T10:54:24Z ERR failed to serve tunnel connection error="accept stream listener encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.27
+2026-03-26T10:54:24Z ERR Serve tunnel error error="accept stream listener encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.27
+2026-03-26T10:54:24Z INF Retrying connection in up to 1s connIndex=0 event=0 ip=198.41.192.27
+2026-03-26T10:54:24Z ERR Connection terminated connIndex=0
+2026-03-26T10:54:24Z ERR no more connections active and exiting
+2026-03-26T10:54:24Z INF Tunnel server stopped
+2026-03-26T10:54:24Z INF Metrics server stopped

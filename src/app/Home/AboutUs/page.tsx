@@ -51,21 +51,37 @@ export default function AboutUs() {
             <!-- Right: Stats -->
             <div style="flex: 1; min-width: 280px;">
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-                    <div class="glass-panel" style="padding: 35px 25px; text-align: center; border-bottom: 4px solid var(--accent-cyan); background: rgba(255,255,255,0.95);">
-                        <div class="stat-number" style="font-size: 3rem;">50<span style="color: var(--accent-cyan);">+</span></div>
-                        <div style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted); font-weight: 600; font-family: 'Orbitron', sans-serif;">Clients</div>
+                    <!-- Clients -->
+                    <div class="glass-panel" style="padding: 30px 20px; text-align: center; border-bottom: 4px solid #2563eb; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: transform 0.3s ease;">
+                        <div style="width: 50px; height: 50px; background: #2563eb; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; color: #fff; font-size: 1.5rem;">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div class="stat-number" style="font-size: 2.2rem; font-weight: 800; color: #000; margin-bottom: 5px;">50<span style="color: #2563eb;">+</span></div>
+                        <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; color: #4b5563; font-weight: 700; font-family: 'Orbitron', sans-serif;">Clients</div>
                     </div>
-                    <div class="glass-panel" style="padding: 35px 25px; text-align: center; border-bottom: 4px solid var(--accent-purple); background: rgba(255,255,255,0.95);">
-                        <div class="stat-number" style="font-size: 3rem; color: var(--accent-purple);">100<span style="color: var(--accent-purple);">+</span></div>
-                        <div style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted); font-weight: 600; font-family: 'Orbitron', sans-serif;">Projects</div>
+                    <!-- Projects -->
+                    <div class="glass-panel" style="padding: 30px 20px; text-align: center; border-bottom: 4px solid #c026d3; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: transform 0.3s ease;">
+                        <div style="width: 50px; height: 50px; background: #c026d3; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; color: #fff; font-size: 1.5rem;">
+                            <i class="fa-solid fa-diagram-project"></i>
+                        </div>
+                        <div class="stat-number" style="font-size: 2.2rem; font-weight: 800; color: #000; margin-bottom: 5px;">200<span style="color: #c026d3;">+</span></div>
+                        <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; color: #4b5563; font-weight: 700; font-family: 'Orbitron', sans-serif;">Projects</div>
                     </div>
-                    <div class="glass-panel" style="padding: 35px 25px; text-align: center; border-bottom: 4px solid #10b981; background: rgba(255,255,255,0.95);">
-                        <div class="stat-number" style="font-size: 3rem; color: #10b981;">5<span style="color: #10b981;">+</span></div>
-                        <div style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted); font-weight: 600; font-family: 'Orbitron', sans-serif;">Years</div>
+                    <!-- Years -->
+                    <div class="glass-panel" style="padding: 30px 20px; text-align: center; border-bottom: 4px solid #10b981; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: transform 0.3s ease;">
+                        <div style="width: 50px; height: 50px; background: #10b981; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; color: #fff; font-size: 1.5rem;">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-number" style="font-size: 2.2rem; font-weight: 800; color: #000; margin-bottom: 5px;">5<span style="color: #10b981;">+</span></div>
+                        <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; color: #4b5563; font-weight: 700; font-family: 'Orbitron', sans-serif;">Years</div>
                     </div>
-                    <div class="glass-panel" style="padding: 35px 25px; text-align: center; border-bottom: 4px solid #eab308; background: rgba(255,255,255,0.95);">
-                        <div class="stat-number" style="font-size: 3rem; color: #eab308;">20<span style="color: #eab308;">+</span></div>
-                        <div style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted); font-weight: 600; font-family: 'Orbitron', sans-serif;">Technologies</div>
+                    <!-- Technologies -->
+                    <div class="glass-panel" style="padding: 30px 20px; text-align: center; border-bottom: 4px solid #eab308; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: transform 0.3s ease;">
+                        <div style="width: 50px; height: 50px; background: #eab308; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; color: #fff; font-size: 1.5rem;">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <div class="stat-number" style="font-size: 2.2rem; font-weight: 800; color: #000; margin-bottom: 5px;">30<span style="color: #eab308;">+</span></div>
+                        <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; color: #4b5563; font-weight: 700; font-family: 'Orbitron', sans-serif;">Technologies</div>
                     </div>
                 </div>
             </div>

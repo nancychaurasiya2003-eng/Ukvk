@@ -1,0 +1,443 @@
+2026-03-27T14:00:18Z INF Thank you for trying Cloudflare Tunnel. Doing so, without a Cloudflare account, is a quick way to experiment and try it out. However, be aware that these account-less Tunnels have no uptime guarantee, are subject to the Cloudflare Online Services Terms of Use (https://www.cloudflare.com/website-terms/), and Cloudflare reserves the right to investigate your use of Tunnels for violations of such terms. If you intend to use Tunnels in production you should use a pre-created named tunnel by following: https://developers.cloudflare.com/cloudflare-one/connections/connect-apps
+2026-03-27T14:00:18Z INF Requesting new quick Tunnel on trycloudflare.com...
+2026-03-27T14:00:23Z INF +--------------------------------------------------------------------------------------------+
+2026-03-27T14:00:23Z INF |  Your quick Tunnel has been created! Visit it at (it may take some time to be reachable):  |
+2026-03-27T14:00:23Z INF |  https://vertical-staffing-economies-affected.trycloudflare.com                            |
+2026-03-27T14:00:23Z INF +--------------------------------------------------------------------------------------------+
+2026-03-27T14:00:23Z INF Cannot determine default configuration path. No file [config.yml config.yaml] in [~/.cloudflared ~/.cloudflare-warp ~/cloudflare-warp]
+2026-03-27T14:00:23Z INF Version 2026.3.0 (Checksum 59b12880b24af581cf5b1013db601c7d843b9b097e9c78aa5957c7f39f741885)
+2026-03-27T14:00:23Z INF GOOS: windows, GOVersion: go1.24.13, GoArch: amd64
+2026-03-27T14:00:23Z INF Settings: map[ha-connections:1 protocol:quic url:http://localhost:3000]
+2026-03-27T14:00:23Z INF cloudflared will not automatically update on Windows systems.
+2026-03-27T14:00:23Z INF Generated Connector ID: 9204260e-64b3-459d-b068-5828e079a3b9
+2026-03-27T14:00:23Z INF Initial protocol quic
+2026-03-27T14:00:23Z INF ICMP proxy will use 10.25.18.198 as source for IPv4
+2026-03-27T14:00:23Z INF ICMP proxy will use 2409:40e3:5c:7ba9:d30b:ef7a:2761:bf2a in zone Wi-Fi as source for IPv6
+2026-03-27T14:00:23Z INF cloudflared does not support loading the system root certificate pool on Windows. Please use --origin-ca-pool <PATH> to specify the path to the certificate pool
+2026-03-27T14:00:23Z INF ICMP proxy will use 10.25.18.198 as source for IPv4
+2026-03-27T14:00:23Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.73
+2026-03-27T14:00:23Z INF ICMP proxy will use 2409:40e3:5c:7ba9:d30b:ef7a:2761:bf2a in zone Wi-Fi as source for IPv6
+2026-03-27T14:00:23Z INF Starting metrics server on 127.0.0.1:20241/metrics
+2026-03-27T14:00:25Z INF Registered tunnel connection connIndex=0 connection=ab8adb0c-6697-473c-b60c-f5564813dcec event=0 ip=198.41.200.73 location=del05 protocol=quic
+2026-03-27T14:03:08Z ERR  error="Incoming request ended abruptly: context canceled" connIndex=0 event=1 ingressRule=0 originService=http://localhost:3000
+2026-03-27T14:03:08Z ERR Request failed error="Incoming request ended abruptly: context canceled" connIndex=0 dest=https://vertical-staffing-economies-affected.trycloudflare.com/_next/static/chunks/node_modules_next_dist_compiled_0rpq4pf._.js event=0 ip=198.41.200.73 type=http
+2026-03-27T14:03:08Z ERR  error="Incoming request ended abruptly: context canceled" connIndex=0 event=1 ingressRule=0 originService=http://localhost:3000
+2026-03-27T14:03:08Z ERR  error="Incoming request ended abruptly: context canceled" connIndex=0 event=1 ingressRule=0 originService=http://localhost:3000
+2026-03-27T14:03:08Z ERR  error="Incoming request ended abruptly: context canceled" connIndex=0 event=1 ingressRule=0 originService=http://localhost:3000
+2026-03-27T14:03:08Z ERR Request failed error="Incoming request ended abruptly: context canceled" connIndex=0 dest=https://vertical-staffing-economies-affected.trycloudflare.com/_next/static/chunks/src_app_page_tsx_0o~t0u4._.js event=0 ip=198.41.200.73 type=http
+2026-03-27T14:03:08Z ERR Request failed error="Incoming request ended abruptly: context canceled" connIndex=0 dest=https://vertical-staffing-economies-affected.trycloudflare.com/_next/static/chunks/node_modules_next_dist_client_components_builtin_global-error_0o~t0u4.js event=0 ip=198.41.200.73 type=http
+2026-03-27T14:03:08Z ERR Request failed error="Incoming request ended abruptly: context canceled" connIndex=0 dest=https://vertical-staffing-economies-affected.trycloudflare.com/_next/static/chunks/node_modules_next_dist_compiled_react_0f6hs59._.js event=0 ip=198.41.200.73 type=http
+2026-03-27T14:10:30Z ERR Failed to refresh DNS local resolver error="lookup region1.v2.argotunnel.com: i/o timeout"
+2026-03-27T14:11:11Z ERR  error="Incoming request ended abruptly: context canceled" connIndex=0 event=1 ingressRule=0 originService=http://localhost:3000
+2026-03-27T14:11:11Z ERR Request failed error="Incoming request ended abruptly: context canceled" connIndex=0 dest=https://vertical-staffing-economies-affected.trycloudflare.com/ event=0 ip=198.41.200.73 type=http
+2026-03-27T14:11:36Z ERR failed to accept incoming stream requests error="failed to accept QUIC stream: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.73
+2026-03-27T14:11:36Z ERR failed to run the datagram handler error="timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.73
+2026-03-27T14:11:36Z ERR failed to serve tunnel connection error="accept stream listener encountered a failure while serving" connIndex=0 event=0 ip=198.41.200.73
+2026-03-27T14:11:36Z ERR Serve tunnel error error="accept stream listener encountered a failure while serving" connIndex=0 event=0 ip=198.41.200.73
+2026-03-27T14:11:36Z INF Retrying connection in up to 1s connIndex=0 event=0 ip=198.41.200.73
+2026-03-27T14:11:37Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.73
+2026-03-27T14:11:42Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.73
+2026-03-27T14:11:42Z INF Retrying connection in up to 4s connIndex=0 event=0 ip=198.41.200.73
+2026-03-27T14:11:42Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.57
+2026-03-27T14:11:48Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.57
+2026-03-27T14:11:48Z INF Retrying connection in up to 8s connIndex=0 event=0 ip=198.41.192.57
+2026-03-27T14:11:50Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T14:11:55Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T14:11:55Z INF Retrying connection in up to 16s connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T14:11:58Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.27
+2026-03-27T14:12:03Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.27
+2026-03-27T14:12:03Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.27
+2026-03-27T14:12:24Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.37
+2026-03-27T14:12:29Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.37
+2026-03-27T14:12:29Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.37
+2026-03-27T14:12:36Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.53
+2026-03-27T14:12:41Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.53
+2026-03-27T14:12:41Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.200.53
+2026-03-27T14:13:00Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.63
+2026-03-27T14:13:05Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.63
+2026-03-27T14:13:05Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.200.63
+2026-03-27T14:13:20Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.67
+2026-03-27T14:13:25Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.67
+2026-03-27T14:13:25Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.67
+2026-03-27T14:13:26Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T14:13:31Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T14:13:31Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T14:14:00Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T14:14:05Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T14:14:05Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T14:14:15Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.73
+2026-03-27T14:14:20Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.73
+2026-03-27T14:14:20Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.200.73
+2026-03-27T14:14:34Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.233
+2026-03-27T14:14:39Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.233
+2026-03-27T14:14:39Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.200.233
+2026-03-27T14:14:40Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.13
+2026-03-27T14:14:45Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.13
+2026-03-27T14:14:45Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.200.13
+2026-03-27T14:14:50Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.37
+2026-03-27T14:14:55Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.37
+2026-03-27T14:14:55Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.37
+2026-03-27T14:14:57Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.43
+2026-03-27T14:15:02Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.43
+2026-03-27T14:15:02Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.200.43
+2026-03-27T14:15:24Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.107
+2026-03-27T14:15:29Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.107
+2026-03-27T14:15:29Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.107
+2026-03-27T14:15:34Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T14:15:35Z ERR Failed to refresh DNS local resolver error="lookup region1.v2.argotunnel.com: i/o timeout"
+2026-03-27T14:15:39Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T14:15:39Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T14:15:58Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.37
+2026-03-27T14:16:03Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.37
+2026-03-27T14:16:03Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.37
+2026-03-27T14:16:05Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T14:16:10Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T14:16:10Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T14:16:34Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.193
+2026-03-27T14:16:39Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.193
+2026-03-27T14:16:39Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.200.193
+2026-03-27T14:16:49Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T14:16:54Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T14:16:54Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T14:17:05Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.73
+2026-03-27T14:17:10Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.73
+2026-03-27T14:17:10Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.200.73
+2026-03-27T14:46:23Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.37
+2026-03-27T14:46:23Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: write udp [::]:61644->198.41.192.37:7844: wsasendto: A socket operation was attempted to an unreachable host." connIndex=0 event=0 ip=198.41.192.37
+2026-03-27T14:46:23Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.37
+2026-03-27T14:46:24Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.73
+2026-03-27T14:46:24Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: write udp [::]:61644->198.41.200.73:7844: wsasendto: A socket operation was attempted to an unreachable host." connIndex=0 event=0 ip=198.41.200.73
+2026-03-27T14:46:24Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.200.73
+2026-03-27T14:46:28Z ERR Failed to refresh DNS local resolver error="lookup region1.v2.argotunnel.com: i/o timeout"
+2026-03-27T14:46:28Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.107
+2026-03-27T14:46:28Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: write udp [::]:61644->198.41.192.107:7844: wsasendto: A socket operation was attempted to an unreachable host." connIndex=0 event=0 ip=198.41.192.107
+2026-03-27T14:46:28Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.107
+2026-03-27T14:46:30Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.193
+2026-03-27T14:46:30Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: write udp [::]:61644->198.41.200.193:7844: wsasendto: A socket operation was attempted to an unreachable host." connIndex=0 event=0 ip=198.41.200.193
+2026-03-27T14:46:30Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.200.193
+2026-03-27T14:46:36Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.37
+2026-03-27T14:46:36Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: write udp [::]:61644->198.41.192.37:7844: wsasendto: A socket operation was attempted to an unreachable host." connIndex=0 event=0 ip=198.41.192.37
+2026-03-27T14:46:36Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.37
+2026-03-27T15:15:00Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.233
+2026-03-27T15:15:00Z ERR Failed to refresh feature selector error="lookup cfd-features.argotunnel.com: dnsquery: No DNS servers configured for local system."
+2026-03-27T15:15:00Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: write udp [::]:61644->198.41.200.233:7844: wsasendto: A socket operation was attempted to an unreachable host." connIndex=0 event=0 ip=198.41.200.233
+2026-03-27T15:15:00Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.200.233
+2026-03-27T16:08:04Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.67
+2026-03-27T16:08:04Z ERR Failed to refresh DNS local resolver error="lookup region1.v2.argotunnel.com: i/o timeout"
+2026-03-27T16:08:04Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: write udp [::]:61644->198.41.192.67:7844: wsasendto: A socket operation was attempted to an unreachable network." connIndex=0 event=0 ip=198.41.192.67
+2026-03-27T16:08:04Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.67
+2026-03-27T16:08:04Z ERR Failed to refresh feature selector error="lookup cfd-features.argotunnel.com: dnsquery: No DNS servers configured for local system."
+2026-03-27T16:42:34Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:42:34Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: write udp [::]:61644->198.41.192.227:7844: wsasendto: A socket operation was attempted to an unreachable host." connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:42:34Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:42:39Z ERR Failed to refresh DNS local resolver error="lookup region1.v2.argotunnel.com: i/o timeout"
+2026-03-27T16:42:57Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:42:57Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: write udp [::]:61644->198.41.200.23:7844: wsasendto: A socket operation was attempted to an unreachable host." connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:42:57Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:43:05Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.63
+2026-03-27T16:43:05Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: write udp [::]:61644->198.41.200.63:7844: wsasendto: A socket operation was attempted to an unreachable host." connIndex=0 event=0 ip=198.41.200.63
+2026-03-27T16:43:05Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.200.63
+2026-03-27T16:43:16Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:43:19Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:43:19Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:43:19Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:43:19Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:43:27Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:43:28Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:43:28Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:43:28Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:43:28Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:43:55Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:43:55Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:43:55Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:43:55Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:43:55Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:44:01Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:44:03Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:44:03Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:44:03Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:44:03Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:44:27Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:44:28Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:44:28Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:44:28Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:44:28Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:44:40Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:44:40Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:44:40Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:44:40Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:44:40Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:45:09Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:45:09Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:45:09Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:45:09Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:45:09Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:45:35Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:45:36Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:45:36Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:45:36Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:45:36Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:45:48Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:45:48Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:45:48Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:45:48Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:45:48Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:00Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:01Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:01Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:01Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:01Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:05Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:05Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:05Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:05Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:05Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:17Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:18Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:18Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:18Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:18Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:21Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:21Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:21Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:21Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:21Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:28Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:28Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:28Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:28Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:28Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:48Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:49Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:49Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:49Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:49Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:54Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:54Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:54Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:54Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:54Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:54Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:55Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:55Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:55Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:55Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:57Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:58Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:58Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:58Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:46:58Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:47:11Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:47:11Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:47:11Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:47:11Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:47:11Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:47:41Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:47:41Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:47:41Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:47:41Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:47:41Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:47:48Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:47:49Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:47:49Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:47:49Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:47:49Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:47:54Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:47:55Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:47:55Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:47:55Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:47:55Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:48:13Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:48:13Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:48:13Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:48:13Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:48:13Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:48:42Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:48:44Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:48:44Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:48:44Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:48:44Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:49:13Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:49:13Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:49:13Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:49:13Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:49:13Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:49:38Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:49:38Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:49:38Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:49:38Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:49:38Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:50:03Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:50:03Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:50:03Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:50:03Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:50:03Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:50:16Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:50:16Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:50:16Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:50:16Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:50:16Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:50:31Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:50:31Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:50:31Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:50:31Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:50:31Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:50:40Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:50:45Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:50:45Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:50:52Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.43
+2026-03-27T16:50:52Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.200.43
+2026-03-27T16:50:52Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.200.43
+2026-03-27T16:50:52Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.200.43
+2026-03-27T16:50:52Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.200.43
+2026-03-27T16:51:12Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.43
+2026-03-27T16:51:12Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.200.43
+2026-03-27T16:51:12Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.200.43
+2026-03-27T16:51:12Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.200.43
+2026-03-27T16:51:12Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.200.43
+2026-03-27T16:51:39Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.43
+2026-03-27T16:51:44Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.43
+2026-03-27T16:51:44Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.200.43
+2026-03-27T16:51:56Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:51:57Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:51:57Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:51:57Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:51:57Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:52:24Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:52:24Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:52:24Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:52:24Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:52:24Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:52:41Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:52:42Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:52:42Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:52:42Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:52:42Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:52:46Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:52:47Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:52:47Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:52:47Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:52:47Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:52:53Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:52:54Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:52:54Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:52:54Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:52:54Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:52:59Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:52:59Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:52:59Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:52:59Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:52:59Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:53:26Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:53:27Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:53:27Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:53:27Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:53:27Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:53:58Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:54:05Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:54:05Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.200.23
+2026-03-27T16:54:27Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:54:27Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:54:27Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:54:27Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:54:27Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:54:36Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:54:37Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:54:37Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:54:37Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:54:37Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:54:40Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:54:40Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:54:40Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:54:40Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:54:40Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:54:49Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:54:49Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:54:49Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:54:49Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:54:49Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:55:20Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:55:20Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:55:20Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:55:20Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:55:20Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:55:22Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:55:23Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:55:23Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:55:23Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:55:23Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:55:32Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:55:32Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:55:32Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:55:32Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T16:55:32Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:00:22Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:00:22Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:00:22Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:00:22Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:00:22Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:00:37Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:00:37Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:00:37Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:00:37Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:00:37Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:00:51Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:00:51Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:00:52Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:00:52Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:00:52Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:01:08Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:01:08Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:01:08Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:01:08Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:01:08Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:01:35Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:01:35Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:01:35Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:01:35Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:01:35Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:02:05Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:02:06Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:02:06Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:02:06Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:02:06Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:02:36Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:02:37Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:02:37Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:02:37Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:02:37Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:02:42Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:02:42Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:02:42Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:02:42Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:02:42Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:02:43Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:02:44Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:02:44Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:02:44Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:02:44Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:02:55Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:02:55Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:02:55Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:02:55Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:02:55Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:03:06Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:03:06Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:03:06Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:03:06Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:03:06Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:03:35Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:03:35Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:03:35Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:03:35Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:03:35Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:04:06Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:04:07Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:04:07Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:04:07Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:04:07Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:04:17Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:04:17Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:04:17Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:04:17Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.227
+2026-03-27T17:04:17Z INF Retrying connection in up to 1m4s connIndex=0 event=0 ip=198.41.192.227

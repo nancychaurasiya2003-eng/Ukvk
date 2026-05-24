@@ -25,10 +25,19 @@ export default function RootLayout({
         {/* Glass Navbar */}
         <nav className="navbar-glass" id="navbar">
           {/* TOP CONTACT BAR */}
-          <div className="container top-contact-bar" style={{ display: "flex", justifyContent: "flex-end", flexWrap: "wrap", gap: "20px", fontSize: "0.85rem", paddingBottom: "8px", borderBottom: "1px solid rgba(0,0,0,0.05)", marginBottom: "10px", color: "var(--text-muted)", fontWeight: 600 }}>
-            <a href="mailto:ukvkbwa@gmail.com" style={{ color: "inherit", textDecoration: "none" }}><i className="fa-solid fa-envelope" style={{ color: "var(--accent-cyan)", marginRight: "5px" }}></i> ukvkbwa@gmail.com</a>
-            <a href="https://wa.me/917238829132" target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "none" }}><i className="fa-brands fa-whatsapp" style={{ color: "var(--accent-cyan)", marginRight: "5px", fontSize: "1rem" }}></i> +91-7238829132</a>
-            <a href="tel:+917238829360" style={{ color: "inherit", textDecoration: "none" }}><i className="fa-solid fa-phone" style={{ color: "var(--accent-cyan)", marginRight: "5px" }}></i> +91-7238829360</a>
+          <div className="container top-contact-bar">
+            <a href="mailto:ukvkbwa@gmail.com">
+              <i className="fa-solid fa-envelope"></i>
+              <span> ukvkbwa@gmail.com</span>
+            </a>
+            <a href="https://wa.me/919219022591" target="_blank" rel="noopener noreferrer">
+              <i className="fa-brands fa-whatsapp"></i>
+              <span> +91-9219022591</span>
+            </a>
+            <a href="tel:+917238829360">
+              <i className="fa-solid fa-phone"></i>
+              <span> +91-7238829360</span>
+            </a>
           </div>
 
           <div className="container nav-container">
@@ -68,7 +77,7 @@ export default function RootLayout({
                             <a href="#" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i className="fa-brands fa-linkedin-in"></i></a>
                             <a href="#" target="_blank" rel="noopener noreferrer" title="Twitter/X"><i className="fa-brands fa-x-twitter"></i></a>
                             <a href="#" target="_blank" rel="noopener noreferrer" title="Instagram"><i className="fa-brands fa-instagram"></i></a>
-                            <a href="https://wa.me/917238829132" target="_blank" rel="noopener noreferrer" title="WhatsApp"><i className="fa-brands fa-whatsapp"></i></a>
+                            <a href="https://wa.me/919219022591" target="_blank" rel="noopener noreferrer" title="WhatsApp"><i className="fa-brands fa-whatsapp"></i></a>
                         </div>
                     </div>
 
@@ -80,6 +89,15 @@ export default function RootLayout({
                             <li><a href="/Home/Services" style={{ textDecoration: "none" }}><i className="fa-solid fa-angle-right"></i> Our Services</a></li>
                             <li><a href="/Home/WhyUs" style={{ textDecoration: "none" }}><i className="fa-solid fa-angle-right"></i> Why UKVK</a></li>
                             <li><a href="/Home/AboutUs" style={{ textDecoration: "none" }}><i className="fa-solid fa-angle-right"></i> About Us</a></li>
+                        </ul>
+                    </div>
+
+                    {/* Legal Info */}
+                    <div className="footer-col">
+                        <h4 className="footer-heading">Legal Info</h4>
+                        <ul className="footer-links">
+                            <li><a href="/Home/PrivacyPolicy" style={{ textDecoration: "none" }}><i className="fa-solid fa-shield-halved"></i> Privacy Policy</a></li>
+                            <li><a href="/Home/TermsConditions" style={{ textDecoration: "none" }}><i className="fa-solid fa-file-contract"></i> Terms & Conditions</a></li>
                             <li><a href="#portfolio" style={{ textDecoration: "none" }}><i className="fa-solid fa-angle-right"></i> Portfolio</a></li>
                         </ul>
                     </div>
@@ -89,7 +107,7 @@ export default function RootLayout({
                         <h4 className="footer-heading">Head Office (Lucknow)</h4>
                         <ul className="footer-contact-list">
                             <li><i className="fa-solid fa-location-dot" style={{ marginTop: "4px" }}></i> <span>1st Floor, Incubation Center, Jaipuria Institute of Management,<br />Near Husadiya Chauraha, Vineet Khand, Gomtinagar, Lucknow – 226010</span></li>
-                            <li><i className="fa-solid fa-phone"></i> <span><a href="tel:+917238829360" style={{ textDecoration: "none" }}>+91-7238829360</a> , <a href="tel:+917238829132" style={{ textDecoration: "none" }}>7238829132</a></span></li>
+                            <li><i className="fa-solid fa-phone"></i> <span><a href="tel:+917238829360" style={{ textDecoration: "none" }}>+91-7238829360</a> , <a href="tel:+919219022591" style={{ textDecoration: "none" }}>9219022591</a></span></li>
                             <li><i className="fa-solid fa-envelope"></i> <span><a href="mailto:ukvkbwa@gmail.com" style={{ textDecoration: "none" }}>ukvkbwa@gmail.com</a></span></li>
                         </ul>
                     </div>

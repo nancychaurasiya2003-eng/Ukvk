@@ -1,5 +1,6 @@
 // site.js
 function initSiteAnimations() {
+    console.log("UKVK: Initializing Animations...");
     if (typeof gsap === 'undefined' || typeof THREE === 'undefined' || typeof ScrollTrigger === 'undefined') {
         setTimeout(initSiteAnimations, 100);
         return;
@@ -57,31 +58,50 @@ function initSiteAnimations() {
         const premiumCards = document.querySelectorAll('#services .service-card');
         const servicesGrid = document.querySelector('.services-grid');
         if (premiumCards.length > 0 && servicesGrid) {
-            // Hide ALL cards instantly on load so they fly in progressively on cursor hover
-            premiumCards.forEach((card, index) => {
-                let mod = index % 3;
-                if (mod === 0) gsap.set(card, { x: -150, y: 50, opacity: 0 });      // Left columns
-                else if (mod === 1) gsap.set(card, { y: 150, opacity: 0 });           // Center columns
-                else if (mod === 2) gsap.set(card, { x: 150, y: 50, opacity: 0 });    // Right columns
-            });
+            // Set initial scattered positions only for Desktop to avoid center-off-screen shift on small devices
+            if (window.innerWidth > 991) {
+                premiumCards.forEach((card, index) => {
+                    let mod = index % 3;
+                    if (mod === 0) gsap.set(card, { x: -150, y: 50, opacity: 0 });      // Left columns
+                    else if (mod === 1) gsap.set(card, { y: 150, opacity: 0 });           // Center columns
+                    else if (mod === 2) gsap.set(card, { x: 150, y: 50, opacity: 0 });    // Right columns
+                });
+            } else {
+                premiumCards.forEach((card) => {
+                    gsap.set(card, { y: 80, opacity: 0 }); // Just fade-up from bottom on mobile
+                });
+            }
 
             let hasPlayedPremiumCards = false;
 
-            // Hover effect: cinematic infinite cascading entries for the 6 cards grid
-            servicesGrid.addEventListener('mouseenter', () => {
-                if (!hasPlayedPremiumCards) {
-                    hasPlayedPremiumCards = true;
-                    const tl = gsap.timeline();
-                    
-                    premiumCards.forEach((card, index) => {
-                        let mod = index % 3;
-                        let delay = index * 0.18; // smooth 0.18s cascade per card across all 6
-                        if (mod === 0) tl.to(card, { x: 0, y: 0, opacity: 1, duration: 1.4, ease: "power3.out" }, delay);
-                        else if (mod === 1) tl.to(card, { y: 0, opacity: 1, duration: 1.4, ease: "power3.out" }, delay);
-                        else if (mod === 2) tl.to(card, { x: 0, y: 0, opacity: 1, duration: 1.4, ease: "power3.out" }, delay);
-                    });
-                }
-            });
+            // Progressive Cascade Entry for Premium Services
+            if (window.innerWidth > 991) {
+                // Desktop: Trigger on mouse hover over grid
+                servicesGrid.addEventListener('mouseenter', () => {
+                    if (!hasPlayedPremiumCards) {
+                        hasPlayedPremiumCards = true;
+                        const tl = gsap.timeline();
+                        premiumCards.forEach((card, index) => {
+                            let delay = index * 0.18;
+                            tl.to(card, { x: 0, y: 0, opacity: 1, duration: 1.4, ease: "power3.out" }, delay);
+                        });
+                    }
+                });
+            } else {
+                // Mobile: Trigger each card specifically as user scrolls down for UX + Proper Centering
+                premiumCards.forEach((card) => {
+                    gsap.fromTo(card, 
+                        { x: 0, y: 100, opacity: 0 }, // Simplified entry for mobile to avoid side-shifting issues
+                        { 
+                            x: 0, y: 0, opacity: 1, duration: 1.2, ease: "power3.out",
+                            scrollTrigger: {
+                                trigger: card,
+                                start: "top 90%"
+                            }
+                        }
+                    );
+                });
+            }
         }
 
         const heroTitle = document.querySelector('.hero-title');
@@ -410,6 +430,7 @@ function initSiteAnimations() {
         // Get full scroll height of body so it covers entire scrolling area
         let nh = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight, window.innerHeight);
 
+        const isMobile = window.innerWidth < 768; // FIX: Define isMobile for the entire block
         netCanvas.width = nw;
         netCanvas.height = nh;
 
@@ -417,7 +438,7 @@ function initSiteAnimations() {
         let mouse = {
             x: null,
             y: null,
-            radius: (window.innerHeight/80) * (nw/80)
+            radius: isMobile ? 80 : (window.innerHeight/80) * (nw/80)
         };
 
         window.addEventListener('mousemove', function(event) {
@@ -472,7 +493,8 @@ function initSiteAnimations() {
             // Optimize particle density for very long scrollable pages
             let baseParticles = (window.innerHeight * nw) / 8000;
             let heightRatio = nh / window.innerHeight;
-            let numberOfParticles = Math.min(baseParticles * heightRatio, 600); // Cap at 600 to save CPU
+            let maxParticles = isMobile ? 65 : 600; // Drastically reduce on mobile for performance
+            let numberOfParticles = Math.min(baseParticles * heightRatio, maxParticles); 
             
             for (let i = 0; i < numberOfParticles; i++) {
                 let size = (Math.random() * 2.5) + 1;
@@ -501,7 +523,9 @@ function initSiteAnimations() {
                     let dY = particlesArray[a].y - particlesArray[b].y;
                     let distance = (dX * dX) + (dY * dY);
                     
-                    if (distance < (nw/8) * (window.innerHeight/8)) {
+                    // MOBILE OPTIMIZATION: Reduce connection distance or skip lines if too many
+                    let maxDistance = isMobile ? (nw/10) * (window.innerHeight/10) : (nw/8) * (window.innerHeight/8);
+                    if (distance < maxDistance) {
                         opacityValue = 1 - (distance/18000);
                         nCtx.strokeStyle = 'rgba(37, 99, 235,' + opacityValue + ')';
                         nCtx.lineWidth = 1.2;
@@ -558,5 +582,78 @@ function initSiteAnimations() {
     } catch(err) {
         console.error("Network BG Error: ", err);
     }
+    // --- PREMIUM UPGRADE LOGIC ---
+    
+    // 1. Shard-Reveal Animation
+    const shardItems = document.querySelectorAll('.shard-reveal');
+    const isMobileReveal = window.innerWidth < 768;
+    
+    shardItems.forEach(item => {
+        // PERFORMANCE FIX: Remove blur and heavy rotation on mobile to prevent lag
+        gsap.set(item, { 
+            opacity: 0, 
+            y: isMobileReveal ? 40 : 100, 
+            rotationX: isMobileReveal ? 0 : 15, 
+            scale: isMobileReveal ? 0.95 : 0.9, 
+            filter: isMobileReveal ? 'none' : 'blur(10px)',
+            willChange: 'transform, opacity' // Hardware acceleration
+        });
+        
+        ScrollTrigger.create({
+            trigger: item,
+            start: isMobileReveal ? "top 95%" : "top 92%", // Trigger earlier on mobile
+            onEnter: () => {
+                gsap.to(item, { 
+                    opacity: 1, y: 0, rotationX: 0, scale: 1, filter: 'none',
+                    duration: isMobileReveal ? 0.8 : 1.4, // Faster animation on mobile
+                    ease: "power3.out"
+                });
+            }
+        });
+    });
+
+    // 2. Theme Toggle
+    const toggleBtn = document.createElement('button');
+    toggleBtn.id = 'theme-toggle';
+    toggleBtn.className = 'theme-toggle-btn';
+    toggleBtn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> Toggle Glow';
+    document.body.appendChild(toggleBtn);
+
+    toggleBtn.addEventListener('click', () => {
+        document.body.classList.toggle('purple-theme');
+        const isPurple = document.body.classList.contains('purple-theme');
+        gsap.to(toggleBtn, { scale: 1.2, duration: 0.2, yoyo: true, repeat: 1 });
+        
+        // Dynamic text and icon change
+        toggleBtn.innerHTML = isPurple 
+            ? '<i class="fa-solid fa-moon"></i> Purple Mode' 
+            : '<i class="fa-solid fa-sun"></i> Blue Mode';
+    });
+
+    // 3. FAQ Accordion Logic
+    document.querySelectorAll('.faq-header').forEach(header => {
+        header.addEventListener('click', () => {
+            const item = header.parentElement;
+            item.classList.toggle('active');
+            const icon = header.querySelector('i');
+            if (icon) icon.style.transform = item.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
+        });
+    });
 }
-initSiteAnimations();
+window.initSiteAnimations = initSiteAnimations;
+
+// Backup: Try to initialize on DOMContentLoaded if not already done
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initSiteAnimations);
+} else {
+    initSiteAnimations();
+}
+
+// Global backup to ensure it eventually runs
+setTimeout(() => {
+    if (!window.siteAnimationsInitialized) {
+        console.log("UKVK: Backup initialization trigger after 2 seconds.");
+        initSiteAnimations();
+    }
+}, 2000);
+

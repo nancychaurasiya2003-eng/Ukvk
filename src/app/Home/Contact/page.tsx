@@ -1,21 +1,40 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 export default function Contact() {
+  const [mounted, setMounted] = useState(false);
+
   useEffect(() => {
+    setMounted(true);
     const form = document.getElementById('contactFormWhatsApp');
     
     if (form) {
-      form.addEventListener('submit', function(e) {
+      form.addEventListener('submit', async function(e) {
           e.preventDefault();
           const name = (document.getElementById('wa-name') as HTMLInputElement).value;
+          const email = (document.getElementById('wa-email') as HTMLInputElement).value;
+          const phone = (document.getElementById('wa-phone') as HTMLInputElement).value;
           const service = (document.getElementById('wa-service') as HTMLSelectElement).value;
           const message = (document.getElementById('wa-msg') as HTMLTextAreaElement).value;
 
-          const textToSend = `*New High-Priority Inquiry from UKVK Website*%0A%0A*Name:* ${name}%0A*Interested In:* ${service}%0A*Message:* ${message}`;
+          // 1. Send data to Database (Render API) - FIRE AND FORGET (Background)
+          fetch('https://ukvk.onrender.com/api/contact', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ name, email, phone, reason: service }),
+              keepalive: true // ENSURE FETCH COMPLETES EVEN IF PAGE UNLOADS
+          }).then(() => {
+              console.log('✅ Lead saved via Contact Page!');
+          }).catch((err) => {
+              console.error('❌ Database save failed on Contact Page:', err);
+          });
+
+
+          // 2. WhatsApp Logic
+          const textToSend = `*New Lead from UKVK Contact Page*%0A%0A*Name:* ${name}%0A*Email:* ${email}%0A*Phone:* ${phone}%0A*Interested In:* ${service}%0A*Message:* ${message}`;
           
-          const waNumber = "917238829132";
+          const waNumber = "919219022591";
           const waLink = `https://wa.me/${waNumber}?text=${textToSend}`;
           
           window.open(waLink, '_blank');
@@ -54,7 +73,7 @@ export default function Contact() {
                 </div>
                 <h3 style="font-size: 1.6rem; margin-bottom: 15px;">Direct Call</h3>
                 <p style="color: var(--text-muted); margin-bottom: 5px;"><a href="tel:+917238829360" style="color: inherit; text-decoration: none; font-size: 1.1rem; font-weight: 700;">+91-7238829360</a></p>
-                <p style="color: var(--text-muted); margin-bottom: 0;"><a href="tel:+917238829132" style="color: inherit; text-decoration: none; font-size: 1.1rem; font-weight: 700;">+91-7238829132</a></p>
+                <p style="color: var(--text-muted); margin-bottom: 0;"><a href="tel:+919219022591" style="color: inherit; text-decoration: none; font-size: 1.1rem; font-weight: 700;">+91-9219022591</a></p>
             </div>
             <!-- Email Us -->
             <div class="glass-panel" style="flex: 1; min-width: 280px; padding: 40px 20px; text-align: center; border-bottom: 4px solid var(--accent-purple); transition: transform 0.4s;">
@@ -92,6 +111,14 @@ export default function Contact() {
                         <div style="margin-bottom: 20px;">
                             <label for="wa-name" style="display: block; font-weight: 700; color: var(--text-main); margin-bottom: 8px;">Your Full Name *</label>
                             <input type="text" id="wa-name" class="form-control-glass" style="background: rgba(255,255,255,0.9); border-color: rgba(0,0,0,0.1); color: var(--text-main);" placeholder="e.g. Rahul Sharma" required />
+                        </div>
+                        <div style="margin-bottom: 20px;">
+                            <label for="wa-email" style="display: block; font-weight: 700; color: var(--text-main); margin-bottom: 8px;">Email Address *</label>
+                            <input type="email" id="wa-email" class="form-control-glass" style="background: rgba(255,255,255,0.9); border-color: rgba(0,0,0,0.1); color: var(--text-main);" placeholder="your@email.com" required />
+                        </div>
+                        <div style="margin-bottom: 20px;">
+                            <label for="wa-phone" style="display: block; font-weight: 700; color: var(--text-main); margin-bottom: 8px;">Phone Number (+91) *</label>
+                            <input type="tel" id="wa-phone" class="form-control-glass" style="background: rgba(255,255,255,0.9); border-color: rgba(0,0,0,0.1); color: var(--text-main);" placeholder="10-digit Mobile Number" pattern="[6789][0-9]{9}" minLength="10" maxLength="10" required />
                         </div>
                         <div style="margin-bottom: 20px;">
                             <label for="wa-service" style="display: block; font-weight: 700; color: var(--text-main); margin-bottom: 8px;">Service Interested In *</label>
@@ -137,6 +164,10 @@ export default function Contact() {
     </div>
 </section>
   `;
+
+  if (!mounted) {
+    return null;
+  }
 
   return (
     <>
